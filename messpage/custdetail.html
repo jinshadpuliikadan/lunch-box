@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer & Order Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", Arial, sans-serif;
+        background: #f0f4f2;
+    }
+
+    .header {
+        padding: 35px;
+        text-align: center;
+        color: #2c6e49;
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+    .section-box {
+        background: white;
+        width: 90%;
+        max-width: 950px;
+        margin: 25px auto;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        color: #2c6e49;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    th {
+        background: #2c6e49;
+        color: white;
+        padding: 14px;
+    }
+
+    td {
+        background: #f9f9f9;
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .empty {
+        text-align: center;
+        padding: 15px;
+        color: gray;
+    }
+
+    /* EDIT BUTTON */
+    .edit-main-btn {
+        display: block;
+        margin: 20px auto;
+        background: #2c6e49;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .edit-main-btn:hover {
+        background: #24563a;
+    }
+
+    /* Popup */
+    .modal-bg {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.5);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-box {
+        background: white;
+        padding: 25px;
+        width: 90%;
+        max-width: 420px;
+        border-radius: 15px;
+    }
+
+    .modal-box h3 {
+        color: #2c6e49;
+        text-align: center;
+    }
+
+    .modal-box input {
+        width: 100%;
+        padding: 10px;
+        margin: 7px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+
+    .save-btn {
+        width: 100%;
+        padding: 12px;
+        background: #2c6e49;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+     .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 40px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    /* Left side (logo + text) */
+    .navbar .left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navbar img {
+        height: 40px;
+        width: 40px;
+    }
+
+    .navbar .brand {
+        font-size: 26px;
+        font-weight: bold;
+        color: #1f6b2e;
+    }
+
+    /* Right menu */
+    .navbar .right a {
+        margin-left: 30px;
+        text-decoration: none;
+        font-size: 18px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .navbar .right a:hover {
+        color: #1f6b2e;
+    }
+
+    /* Active link */
+    .navbar .right .active {
+        color: #1f6b2e;
+        font-weight: bold;
+    }
+
+</style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="left">
+        <img src="images/logo.png" alt="Logo">  <!-- Change PATH if needed -->
+        <span class="brand">LunchBox</span>
+    </div>
+
+    <div class="right">
+        <a href="messhome.html">Home</a>
+        <a href="menupage.html" >Menu</a>
+         <a href="custdetail.html" class="active">Manage Orders</a>
+        <a href="notification.html">Notifications</a>
+        <a href="profilepage.html">Profile</a>
+        <a href="messlogutpage.html">logout</a>
+    </div>
+</nav>
+
+<div class="header">Mess Management - Saved Details</div>
+
+<!-- CUSTOMER DETAILS -->
+<div class="section-box">
+    <h2>🟦 Customer Details</h2>
+
+    <table id="customerTable">
+        <tr>
+            <th>ID</th>  <!-- ADDED -->
+            <th>Name</th>
+            <th>Location</th>
+            <th>Phone</th>
+            <th>Package</th>
+            <th>Subscription</th>
+        </tr>
+    </table>
+</div>
+
+<!-- ORDER DETAILS -->
+<div class="section-box">
+    <h2>🟧 Order Details</h2>
+
+    <table id="orderTable">
+        <tr>
+            <th>Customer ID</th>   <!-- ADDED -->
+            <th>Customer</th>
+            <th>Package</th>
+            <th>Subscription</th>
+            <th>Payment</th>
+            <th>Start</th>
+            <th>End</th>
+        </tr>
+    </table>
+
+    <button class="edit-main-btn" onclick="openEdit()">Edit Order</button>
+</div>
+
+<!-- EDIT POPUP -->
+<div class="modal-bg" id="modalBg">
+    <div class="modal-box">
+        <h3>Edit Order Details</h3>
+
+        <input id="editCustomerID" disabled style="background:#eee;"> <!-- ADDED -->
+        <input id="editPackage" placeholder="Package Type">
+        <input id="editSubscription" placeholder="Subscription Type">
+        <input id="editPayment" placeholder="Payment Status">
+        <input id="editStart" type="date">
+        <input id="editEnd" type="date">
+
+        <button class="save-btn" onclick="saveEdit()">Save Changes</button>
+    </div>
+</div>
+
+<script>
+
+let editIndex = 0;
+
+// LOAD CUSTOMER TABLE
+function loadCustomers() {
+    const table = document.getElementById("customerTable");
+    const list = JSON.parse(localStorage.getItem("CUSTOMER_LIST")) || [];
+
+    if (list.length === 0) {
+        table.innerHTML += `<tr><td colspan="6" class="empty">No customer data found</td></tr>`;
+        return;
+    }
+
+    list.forEach(c => {
+        table.innerHTML += `
+            <tr>
+                <td>${c.customerID}</td>      <!-- ADDED -->
+                <td>${c.name}</td>
+                <td>${c.location}</td>
+                <td>${c.phone}</td>
+                <td>${c.package}</td>
+                <td>${c.subscription}</td>
+            </tr>
+        `;
+    });
+}
+
+// LOAD ORDER TABLE
+function loadOrders() {
+    const table = document.getElementById("orderTable");
+    const list = JSON.parse(localStorage.getItem("ORDER_LIST")) || [];
+
+    if (list.length === 0) {
+        table.innerHTML += `<tr><td colspan="7" class="empty">No order details found</td></tr>`;
+        return;
+    }
+
+    const o = list[0];
+
+    table.innerHTML += `
+        <tr>
+            <td>${o.customerID}</td>     <!-- ADDED -->
+            <td>${o.customerName}</td>
+            <td>${o.package}</td>
+            <td>${o.subscription}</td>
+            <td>${o.paymentStatus}</td>
+            <td>${o.startDate}</td>
+            <td>${o.endDate}</td>
+        </tr>
+    `;
+}
+
+// OPEN EDIT POPUP
+function openEdit() {
+    let list = JSON.parse(localStorage.getItem("ORDER_LIST")) || [];
+    let order = list[0];
+
+    document.getElementById("editCustomerID").value = "Customer ID: " + order.customerID;  // ADDED
+    document.getElementById("editPackage").value = order.package;
+    document.getElementById("editSubscription").value = order.subscription;
+    document.getElementById("editPayment").value = order.paymentStatus;
+    document.getElementById("editStart").value = order.startDate;
+    document.getElementById("editEnd").value = order.endDate;
+
+    document.getElementById("modalBg").style.display = "flex";
+}
+
+// SAVE EDIT
+function saveEdit() {
+    let list = JSON.parse(localStorage.getItem("ORDER_LIST")) || [];
+
+    list[0].package = document.getElementById("editPackage").value;
+    list[0].subscription = document.getElementById("editSubscription").value;
+    list[0].paymentStatus = document.getElementById("editPayment").value;
+    list[0].startDate = document.getElementById("editStart").value;
+    list[0].endDate = document.getElementById("editEnd").value;
+
+    localStorage.setItem("ORDER_LIST", JSON.stringify(list));
+
+    location.reload();
+}
+
+loadCustomers();
+loadOrders();
+
+</script>
+
+</body>
+</html>

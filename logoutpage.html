@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - LunchBox</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background: #f8f8f8;
+            padding: 40px 60px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1d7223;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            background: #1d7223;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #145d18;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>You Have Been Logged Out</h2>
+        <p>Thank you for using LunchBox.</p>
+
+        <!-- Correct button -->
+        <button id="loginBtn" class="btn">Login Again</button>
+    </div>
+
+<script>
+    // Redirect to your login page
+    document.getElementById("loginBtn").addEventListener("click", function() {
+        window.location.href = "userpages/loginpage.html";   // <-- CHANGE this path if needed
+    });
+
+    // Clear session so user cannot go back
+    sessionStorage.clear();
+    localStorage.clear();
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+        history.go(1);
+    };
+</script>
+
+</body>
+</html>

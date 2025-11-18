@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mess Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #f0f4f2;
+        font-family: "Poppins", Arial, sans-serif;
+    }
+
+    .header {
+        color:#2c6e49;
+        padding: 18px;
+        text-align: center;
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 25px auto;
+    }
+
+    .section {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        animation: fade 0.4s ease;
+    }
+
+    @keyframes fade {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .section h2 {
+        color: #2c6e49;
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    /* Summary Cards */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    .card {
+        background: #2c6e49;
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .card small {
+        display: block;
+        margin-top: 10px;
+        font-size: 14px;
+        opacity: 0.8;
+    }
+
+    /* List Items */
+    .list-box {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 12px;
+        margin: 10px 0;
+        border-left: 5px solid #2c6e49;
+    }
+
+    .list-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #2c6e49;
+    }
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 40px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    /* Left side (logo + text) */
+    .navbar .left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navbar img {
+        height: 40px;
+        width: 40px;
+    }
+
+    .navbar .brand {
+        font-size: 26px;
+        font-weight: bold;
+        color: #1f6b2e;
+    }
+
+    /* Right menu */
+    .navbar .right a {
+        margin-left: 30px;
+        text-decoration: none;
+        font-size: 18px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .navbar .right a:hover {
+        color: #1f6b2e;
+    }
+
+    /* Active link */
+    .navbar .right .active {
+        color: #1f6b2e;
+        font-weight: bold;
+    }
+
+</style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="left">
+        <img src="images/logo.png" alt="Logo">  <!-- Change PATH if needed -->
+        <span class="brand">LunchBox</span>
+    </div>
+
+    <div class="right">
+         <a href="messhome.html">Home</a>
+        <a href="menupage.html" >Menu</a>
+         <a href="custdetail.html">Mange orders</a>
+        <a href="notification.html" class="active">Notifications</a>
+        <a href="profilepage.html">Profile</a>
+        <a href="messlogutpage.html">logout</a>
+    </div>
+</nav>
+
+<div class="header">Mess Owner Dashboard</div>
+
+<div class="container">
+
+    <!-- ORDER SUMMARY -->
+    <div class="section">
+        <h2>📦 Order Summary</h2>
+
+        <div class="cards">
+            <div class="card">
+                <span id="totalOrders">0</span>
+                <small>Total Orders</small>
+            </div>
+
+            <div class="card">
+                <span id="pendingOrders">0</span>
+                <small>Pending Orders</small>
+            </div>
+
+            <div class="card">
+                <span id="completedOrders">0</span>
+                <small>Completed Orders</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="section">
+        <h2>💬 Messages</h2>
+
+        <div id="messageList"></div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="section">
+        <h2>🔔 Notifications</h2>
+
+        <div id="notificationList"></div>
+    </div>
+
+</div>
+
+<script>
+
+// Load Order Summary
+function loadOrderSummary() {
+    let orders = JSON.parse(localStorage.getItem("ORDER_LIST")) || [];
+
+    let total = orders.length;
+    let pending = orders.filter(o => o.paymentStatus.toLowerCase() === "pending").length;
+    let completed = orders.filter(o => o.paymentStatus.toLowerCase() === "complete").length;
+
+    document.getElementById("totalOrders").textContent = total;
+    document.getElementById("pendingOrders").textContent = pending;
+    document.getElementById("completedOrders").textContent = completed;
+}
+
+// Load Messages (dummy list)
+function loadMessages() {
+    const messages = [
+        { name: "Rahul", text: "What is today's menu?" },
+        { name: "Meera", text: "I want to change subscription to weekly." },
+        { name: "Sanjay", text: "Please deliver lunch early tomorrow." }
+    ];
+
+    let list = document.getElementById("messageList");
+
+    messages.forEach(msg => {
+        list.innerHTML += `
+            <div class="list-box">
+                <div class="list-title">${msg.name}</div>
+                ${msg.text}
+            </div>
+        `;
+    });
+}
+
+// Load Notifications (dummy)
+function loadNotifications() {
+    const notifications = [
+        "New customer registered",
+        "Payment received from Arjun",
+        "Subscription expiring for 3 customers"
+    ];
+
+    let list = document.getElementById("notificationList");
+
+    notifications.forEach(n => {
+        list.innerHTML += `
+            <div class="list-box">
+                ${n}
+            </div>
+        `;
+    });
+}
+
+loadOrderSummary();
+loadMessages();
+loadNotifications();
+
+</script>
+
+</body>
+</html>

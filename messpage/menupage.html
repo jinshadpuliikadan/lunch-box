@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mess Owner - Add & Edit Menu</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef1f4;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #2c3e50;
+    }
+
+    .plan-box {
+        background: white;
+        padding: 20px;
+        margin: 25px auto;
+        width: 90%;
+        max-width: 900px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th {
+        padding: 10px;
+        background: #2c6e49;
+        color: white;
+    }
+
+    td {
+        padding: 10px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+    }
+
+    input {
+        width: 95%;
+        padding: 8px;
+        border: 1px solid #bbb;
+        border-radius: 6px;
+        background: #eaeaea;
+    }
+
+    input.editable {
+        background: #ffffff;
+        border: 1px solid #2c6e49;
+    }
+
+    .btn-row {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .edit-btn, .save-btn {
+        padding: 10px 25px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 5px;
+    }
+
+    .edit-btn {
+        background: #007bff;
+        color: white;
+    }
+
+    .edit-btn:hover {
+        background: #0063cc;
+    }
+
+    .save-btn {
+        background: #28a745;
+        color: white;
+        display: none;
+    }
+
+    .save-btn:hover {
+        background: #1e7e34;
+    }
+
+    button.full-save {
+        width: 100%;
+        padding: 15px;
+        background: #2c6e49;
+        color: white;
+        border: none;
+        font-size: 18px;
+        border-radius: 6px;
+        margin-top: 25px;
+        cursor: pointer;
+    }
+
+    button.full-save:hover {
+        background: #245a3c;
+    }
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 40px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    /* Left side (logo + text) */
+    .navbar .left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navbar img {
+        height: 40px;
+        width: 40px;
+    }
+
+    .navbar .brand {
+        font-size: 26px;
+        font-weight: bold;
+        color: #1f6b2e;
+    }
+
+    /* Right menu */
+    .navbar .right a {
+        margin-left: 30px;
+        text-decoration: none;
+        font-size: 18px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .navbar .right a:hover {
+        color: #1f6b2e;
+    }
+
+    /* Active link */
+    .navbar .right .active {
+        color: #1f6b2e;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+<body>
+<nav class="navbar">
+    <div class="left">
+        <img src="images/logo.png" alt="Logo">  <!-- Change PATH if needed -->
+        <span class="brand">LunchBox</span>
+    </div>
+
+    <div class="right">
+        <a href="messhome.html">Home</a>
+        <a href="menupage.html" class="active">Menu
+         <a href="custdetail.html">Manage Orders</a>
+        <a href="notification.html">Notifications</a>
+        <a href="profilepage.html">Profile</a>
+        <a href="messlogutpage.html">logout</a>
+     </div>
+</nav>
+
+<h1> Weekly Menu</h1>
+
+<form id="menuForm">
+
+<script>
+    const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+</script>
+
+<!-- PREMIUM -->
+<div class="plan-box" id="premiumBox">
+    <h2>⭐ Premium Plan</h2>
+
+    <table>
+        <tr>
+            <th>Day</th>
+            <th>Breakfast</th>
+            <th>Lunch</th>
+            <th>Dinner</th>
+        </tr>
+        <tbody id="premiumRows"></tbody>
+    </table>
+
+    <div class="btn-row">
+        <button type="button" class="edit-btn" onclick="enableEdit('premium')">Edit</button>
+        <button type="button" class="save-btn" id="save-premium" onclick="saveEdit('premium')">Save</button>
+    </div>
+</div>
+
+
+<!-- MEDIUM -->
+<div class="plan-box" id="mediumBox">
+    <h2> Medium Plan</h2>
+
+    <table>
+        <tr>
+            <th>Day</th>
+            <th>Breakfast</th>
+            <th>Lunch</th>
+            <th>Dinner</th>
+        </tr>
+        <tbody id="mediumRows"></tbody>
+    </table>
+
+    <div class="btn-row">
+        <button type="button" class="edit-btn" onclick="enableEdit('medium')">Edit</button>
+        <button type="button" class="save-btn" id="save-medium" onclick="saveEdit('medium')">Save</button>
+    </div>
+</div>
+
+
+<!-- LOW -->
+<div class="plan-box" id="lowBox">
+    <h2>💸 Low-Budget Plan</h2>
+
+    <table>
+        <tr>
+            <th>Day</th>
+            <th>Breakfast</th>
+            <th>Lunch</th>
+            <th>Dinner</th>
+        </tr>
+        <tbody id="lowRows"></tbody>
+    </table>
+
+    <div class="btn-row">
+        <button type="button" class="edit-btn" onclick="enableEdit('low')">Edit</button>
+        <button type="button" class="save-btn" id="save-low" onclick="saveEdit('low')">Save</button>
+    </div>
+</div>
+
+
+<button type="submit" class="full-save">Save Entire Menu</button>
+
+</form>
+
+<script>
+function toggleMenu() {
+    const nav = document.getElementById("navLinks");
+    nav.style.display = nav.style.display === "block" ? "none" : "block";
+}
+
+function logout() {
+    alert("You have been logged out!");
+    window.location.href = "logout.html";
+}
+// Generate Rows
+function createRows(plan){
+    let html = "";
+    for (let day of days) {
+        html += `
+        <tr>
+            <td>${day}</td>
+            <td><input type="text" name="${plan}_${day}_breakfast" disabled></td>
+            <td><input type="text" name="${plan}_${day}_lunch" disabled></td>
+            <td><input type="text" name="${plan}_${day}_dinner" disabled></td>
+        </tr>`;
+    }
+    return html;
+}
+
+// Insert into table bodies
+document.getElementById("premiumRows").innerHTML = createRows("premium");
+document.getElementById("mediumRows").innerHTML = createRows("medium");
+document.getElementById("lowRows").innerHTML = createRows("low");
+
+
+// Enable Edit Mode for a Specific Plan
+function enableEdit(plan){
+    let inputs = document.querySelectorAll(`input[name^="${plan}"]`);
+    inputs.forEach(inp => {
+        inp.disabled = false;
+        inp.classList.add("editable");
+    });
+
+    document.getElementById(`save-${plan}`).style.display = "inline-block";
+}
+
+// Save and Lock Inputs
+function saveEdit(plan){
+    let inputs = document.querySelectorAll(`input[name^="${plan}"]`);
+    inputs.forEach(inp => {
+        inp.disabled = true;
+        inp.classList.remove("editable");
+    });
+
+    document.getElementById(`save-${plan}`).style.display = "none";
+
+    alert(plan.toUpperCase() + " Menu Updated!");
+}
+
+// Full Form Save (Database Ready)
+document.getElementById("menuForm").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    alert("Full Menu Saved Successfully!");
+
+    // send data to SQLite or backend API here
+});
+</script>
+
+</body>
+</html>

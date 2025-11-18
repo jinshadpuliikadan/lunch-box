@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Available Messes - LunchBox</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #f7f7f7;
+  }
+
+  header {
+    background-color: #2d7a32;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo img {
+    width: 35px;
+    height: 35px;
+    margin-right: 10px;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .mess-container {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+
+  .mess-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .mess-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .mess-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .mess-card h3 {
+    margin: 10px 0 5px;
+    color: #2d7a32;
+  }
+
+  .mess-card p {
+    color: #555;
+    margin-bottom: 15px;
+  }
+
+  footer {
+    background-color: #2d7a32;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="" alt="logo">
+    LunchBox
+  </div>
+  <nav>
+    <a href="homepage.html">Home</a>
+    <a href="profilepage.html">Profile</a>
+    <a href="logoutpage.html" class="logout-btn">Logout</a>
+
+  </nav>
+</header>
+
+<section class="mess-container">
+  <div class="mess-card">
+    <img src="" alt="Green Mess">
+    <h3>Green Mess</h3>
+    <p>Pure Veg & Non-Veg Meals</p>
+  </div>
+
+  <div class="mess-card">
+    <img src="" alt="Home Tiffin">
+    <h3>Home Tiffin</h3>
+    <p>Homemade Food with Love</p>
+  </div>
+
+  <div class="mess-card">
+    <img src="" alt="Campus Meals">
+    <h3>Campus Meals</h3>
+    <p>Weekly & Monthly Plans</p>
+  </div>
+
+  <div class="mess-card">
+    <img src="" alt="City Mess">
+    <h3>City Mess</h3>
+    <p>Fast Delivery in City Area</p>
+  </div>
+</section>
+
+<footer>
+  © 2025 LunchBox | All Rights Reserved
+</footer>
+
+</body>
+</html>

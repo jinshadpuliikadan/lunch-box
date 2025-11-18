@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mess Owner Profile</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 40px;
+        }
+
+        .profile-box {
+            background: white;
+            padding: 25px;
+            width: 400px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c6e49;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+            color: #333;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            margin-top: 5px;
+            background: #f0f0f0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2c6e49;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #24573b;
+        }
+
+        .hidden { display: none; }
+
+        /* Logout Button Style */
+        .logout-btn {
+            background: #d9534f;
+        }
+
+        .logout-btn:hover {
+            background: #b52b27;
+        }
+         .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #ddd;
+    }
+
+    /* Left side (logo + text) */
+    .navbar .left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navbar img {
+        height: 40px;
+        width: 40px;
+    }
+
+    .navbar .brand {
+        font-size: 26px;
+        font-weight: bold;
+        color: #1f6b2e;
+    }
+
+    /* Right menu */
+    .navbar .right a {
+        margin-left: 30px;
+        text-decoration: none;
+        font-size: 18px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .navbar .right a:hover {
+        color: #1f6b2e;
+    }
+
+    /* Active link */
+    .navbar .right .active {
+        color: #1f6b2e;
+        font-weight: bold;
+    }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="left">
+        <img src="images/logo.png" alt="Logo">  <!-- Change PATH if needed -->
+        <span class="brand">LunchBox</span>
+    </div>
+    <div class="right">
+        <a href="messhome.html">Home</a>
+        <a href="menupage.html" >Menu</a>
+         <a href="custdetail.html">Manage Orders</a>
+        <a href="notification.html">Notifications</a>
+        <a href="profilepage.html" class="active">Profile</a>
+        <a href="messlogutpage.html">logout</a>
+    </div>
+</nav>
+
+
+<div class="profile-box">
+    <h2>Mess Owner Profile</h2>
+
+    <label>Owner Name</label>
+    <input type="text" id="ownerName" value="Ravi Kumar" disabled>
+
+    <label>Mess Name</label>
+    <input type="text" id="messName" value="Sri Annapoorna Mess" disabled>
+
+    <label>Email</label>
+    <input type="text" id="email" value="ravi@example.com" disabled>
+
+    <label>Phone</label>
+    <input type="text" id="phone" value="9876543210" disabled>
+
+    <label>Address</label>
+    <input type="text" id="address" value="Near Bus Stand, Kochi" disabled>
+
+    <button id="editBtn">Edit</button>
+    <button id="saveBtn" class="hidden">Save</button>
+
+    <!-- LOGOUT BUTTON -->
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+
+    const fields = ["ownerName", "messName", "email", "phone", "address"];
+
+    // Edit button
+    document.getElementById("editBtn").onclick = function () {
+        fields.forEach(id => document.getElementById(id).disabled = false);
+        document.getElementById("saveBtn").classList.remove("hidden");
+        document.getElementById("editBtn").classList.add("hidden");
+    };
+
+    // Save button
+    document.getElementById("saveBtn").onclick = function () {
+        fields.forEach(id => document.getElementById(id).disabled = true);
+
+        alert("Details saved successfully!");
+
+        document.getElementById("saveBtn").classList.add("hidden");
+        document.getElementById("editBtn").classList.remove("hidden");
+    };
+
+    // LOGOUT FUNCTION
+    function logout() {
+
+
+        // Redirect to login page
+        window.location.href = "messlogutpage.html";   // change path if needed
+    }
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mess Owner Dashboard - LunchBox</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f9f9f9;
+        display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        width: 230px;
+        height: 100vh;
+        background: #1d7223;
+        color: white;
+        padding-top: 20px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        transition: 0.3s;
+    }
+
+    .sidebar.hidden {
+        left: -230px;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 12px 20px;
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+    }
+
+    .sidebar a:hover {
+        background: #145d18;
+    }
+
+    /* MAIN CONTENT */
+    .content {
+        margin-left: 230px;
+        padding: 20px;
+        transition: 0.3s;
+        width: 100%;
+    }
+
+    .content.full {
+        margin-left: 0;
+    }
+
+    /* TOGGLE BUTTON */
+    .toggle-btn {
+        background: #1d7223;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-bottom: 15px;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <h2>🍱 LunchBox</h2>
+
+    <a href="messhome.html">Home</a>
+    <a href="menupage.html">Add Menu</a>
+    <a href="custdetail.html">Manage Orders</a>
+    <a href="notification.html">Notifications</a>
+    <a href="profilepage.html">profile</a>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="content" id="content">
+    <button class="toggle-btn" id="toggleSidebarBtn">☰ Menu</button>
+
+    <h1>Welcome, Mess Owner 👋</h1>
+    <p>This is your dashboard. You can manage menus, orders, customers, and mess details.</p>
+
+    <br><br>
+    <p>✔ Add your daily menu</p>
+    <p>✔ View and manage orders</p>
+    <p>✔ See customer details</p>
+    <p>✔ Update your mess information</p>
+</div>
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const content = document.getElementById("content");
+    const toggleBtn = document.getElementById("toggleSidebarBtn");
+
+    toggleBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("hidden");
+        content.classList.toggle("full");
+    });
+</script>
+
+</body>
+</html>
